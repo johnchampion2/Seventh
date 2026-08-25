@@ -1,0 +1,4687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#08783f"
+    >
+
+    <meta
+        name="description"
+        content="Peninsula District Pathfinder Registration Records"
+    >
+
+    <title>
+        Pathfinder Registrations | Peninsula District
+    </title>
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f7faf8;
+
+            color: #17221b;
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+        }
+
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =====================================================
+           FIXED HEADER
+        ===================================================== */
+
+        .top-header {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 72px;
+
+            z-index: 1000;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 5%;
+
+            background:
+                rgba(255, 255, 255, 0.97);
+
+            backdrop-filter: blur(14px);
+
+            -webkit-backdrop-filter: blur(14px);
+
+            border-bottom:
+                1px solid #e4ebe7;
+
+            box-shadow:
+                0 4px 20px
+                rgba(0, 0, 0, 0.06);
+        }
+
+
+        .header-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            min-width: 0;
+        }
+
+
+        .header-logo {
+
+            width: 47px;
+
+            height: 47px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .header-logo img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            display: block;
+        }
+
+
+        .header-title {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 2px;
+        }
+
+
+        .header-title strong {
+
+            color: #08783f;
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            letter-spacing: 0.2px;
+        }
+
+
+        .header-title span {
+
+            color: #758078;
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+
+        .header-button {
+
+            height: 40px;
+
+            padding: 0 15px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 8px;
+
+            background: #08783f;
+
+            color: #ffffff;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+
+            transition: all 0.25s ease;
+        }
+
+
+        .header-button:hover {
+
+            background: #075f32;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .page {
+
+            width: 100%;
+
+            min-height: 100vh;
+
+            padding:
+                105px 20px 60px;
+        }
+
+
+        .container {
+
+            width: 100%;
+
+            max-width: 1180px;
+
+            margin: 0 auto;
+        }
+
+
+        /* =====================================================
+           BACK
+        ===================================================== */
+
+        .back-row {
+
+            margin-bottom: 15px;
+        }
+
+
+        .back-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #08783f;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+
+        .back-link:hover {
+
+            color: #075f32;
+        }
+
+
+        /* =====================================================
+           PAGE HERO
+        ===================================================== */
+
+        .page-hero {
+
+            background: #ffffff;
+
+            border:
+                1px solid #e2e9e5;
+
+            border-radius: 18px;
+
+            padding:
+                28px 30px;
+
+            margin-bottom: 18px;
+
+            box-shadow:
+                0 10px 35px
+                rgba(20, 50, 35, 0.06);
+        }
+
+
+        .hero-content {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 25px;
+        }
+
+
+        .hero-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+            min-width: 0;
+        }
+
+
+        .hero-logo {
+
+            width: 78px;
+
+            height: 78px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .hero-logo img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+        }
+
+
+        .hero-text h1 {
+
+            color: #08783f;
+
+            font-size:
+                clamp(22px, 4vw, 32px);
+
+            font-weight: 900;
+
+            line-height: 1.15;
+        }
+
+
+        .hero-text h2 {
+
+            margin-top: 5px;
+
+            color: #29372f;
+
+            font-size: 15px;
+
+            font-weight: 700;
+        }
+
+
+        .hero-text p {
+
+            margin-top: 8px;
+
+            color: #7a857e;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           STAT
+        ===================================================== */
+
+        .record-stat {
+
+            min-width: 150px;
+
+            padding: 16px;
+
+            border-radius: 12px;
+
+            background: #eaf6ef;
+
+            border:
+                1px solid #d5eadc;
+
+            text-align: center;
+        }
+
+
+        .record-stat strong {
+
+            display: block;
+
+            color: #08783f;
+
+            font-size: 26px;
+
+            font-weight: 900;
+        }
+
+
+        .record-stat span {
+
+            display: block;
+
+            margin-top: 3px;
+
+            color: #657169;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           TOOLBAR
+        ===================================================== */
+
+        .toolbar {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .search-box {
+
+            position: relative;
+
+            flex: 1;
+
+            max-width: 500px;
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            height: 48px;
+
+            padding:
+                0 15px 0 43px;
+
+            border:
+                1px solid #d9e3dd;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background: #ffffff;
+
+            color: #1e2923;
+
+            font-size: 12px;
+        }
+
+
+        .search-box input:focus {
+
+            border-color: #08783f;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(8, 120, 63, 0.08);
+        }
+
+
+        .search-icon {
+
+            position: absolute;
+
+            left: 15px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #7c8880;
+
+            font-size: 15px;
+
+            pointer-events: none;
+        }
+
+
+        .print-button {
+
+            height: 48px;
+
+            padding:
+                0 18px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #08783f;
+
+            color: #ffffff;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition:
+                all 0.2s ease;
+        }
+
+
+        .print-button:hover {
+
+            background: #075f32;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* =====================================================
+           TABLE CARD
+        ===================================================== */
+
+        .table-card {
+
+            background: #ffffff;
+
+            border:
+                1px solid #e2e9e5;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 12px 40px
+                rgba(20, 50, 35, 0.07);
+        }
+
+
+        .table-wrapper {
+
+            width: 100%;
+
+            overflow-x: auto;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            min-width: 850px;
+
+            border-collapse: collapse;
+        }
+
+
+        thead {
+
+            background: #08783f;
+        }
+
+
+        th {
+
+            padding:
+                15px 14px;
+
+            text-align: left;
+
+            color: #ffffff;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            white-space: nowrap;
+        }
+
+
+        tbody tr {
+
+            border-bottom:
+                1px solid #edf1ee;
+
+            transition:
+                background 0.15s ease;
+        }
+
+
+        tbody tr:hover {
+
+            background: #f8fbf9;
+        }
+
+
+        tbody tr:last-child {
+
+            border-bottom: none;
+        }
+
+
+        td {
+
+            padding:
+                14px;
+
+            color: #445149;
+
+            font-size: 11px;
+
+            vertical-align: middle;
+        }
+
+
+        .number-cell {
+
+            width: 55px;
+
+            color: #8b948e;
+
+            font-weight: 800;
+        }
+
+
+        .name-cell {
+
+            color: #26342c;
+
+            font-weight: 900;
+        }
+
+
+        .sex-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 65px;
+
+            padding:
+                6px 9px;
+
+            border-radius: 20px;
+
+            font-size: 9px;
+
+            font-weight: 800;
+        }
+
+
+        .sex-male {
+
+            background: #edf4ff;
+
+            color: #376aa5;
+        }
+
+
+        .sex-female {
+
+            background: #fff0f5;
+
+            color: #ad5273;
+        }
+
+
+        .phone-cell {
+
+            white-space: nowrap;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           ACTIONS
+        ===================================================== */
+
+        .actions-cell {
+
+            width: 145px;
+
+            white-space: nowrap;
+        }
+
+
+        .action-buttons {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+        }
+
+
+        .action-button {
+
+            width: 31px;
+
+            height: 31px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 7px;
+
+            border:
+                1px solid #dce5df;
+
+            background: #ffffff;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            transition:
+                all 0.2s ease;
+        }
+
+
+        .action-button:disabled {
+
+            opacity: 0.4;
+
+            cursor: not-allowed;
+
+        }
+
+
+        .view-action {
+
+            color: #08783f;
+        }
+
+
+        .view-action:hover {
+
+            background: #eaf6ef;
+
+            border-color: #08783f;
+        }
+
+
+        .edit-action {
+
+            color: #326fa8;
+        }
+
+
+        .edit-action:hover {
+
+            background: #edf5ff;
+
+            border-color: #326fa8;
+        }
+
+
+        .delete-action {
+
+            color: #c62828;
+        }
+
+
+        .delete-action:hover {
+
+            background: #fff0f0;
+
+            border-color: #c62828;
+        }
+
+
+        /* =====================================================
+           LOADING
+        ===================================================== */
+
+        .loading-state {
+
+            padding:
+                65px 20px;
+
+            text-align: center;
+        }
+
+
+        .loading-spinner {
+
+            width: 36px;
+
+            height: 36px;
+
+            margin:
+                0 auto 15px;
+
+            border:
+                3px solid #dfe9e3;
+
+            border-top-color: #08783f;
+
+            border-radius: 50%;
+
+            animation:
+                loadingSpin 0.8s linear infinite;
+        }
+
+
+        @keyframes loadingSpin {
+
+            to {
+
+                transform:
+                    rotate(360deg);
+            }
+        }
+
+
+        .loading-state p {
+
+            color: #7d8881;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ===================================================== */
+
+        .empty-state {
+
+            display: none;
+
+            padding:
+                65px 20px;
+
+            text-align: center;
+        }
+
+
+        .empty-icon {
+
+            width: 62px;
+
+            height: 62px;
+
+            margin:
+                0 auto 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #eaf6ef;
+
+            color: #08783f;
+
+            font-size: 25px;
+        }
+
+
+        .empty-state h3 {
+
+            color: #26342c;
+
+            font-size: 16px;
+
+            font-weight: 900;
+        }
+
+
+        .empty-state p {
+
+            max-width: 380px;
+
+            margin:
+                7px auto 0;
+
+            color: #87918b;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+
+        .empty-state button {
+
+            margin-top: 18px;
+
+            height: 42px;
+
+            padding:
+                0 17px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #08783f;
+
+            color: #ffffff;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           NO SEARCH RESULTS
+        ===================================================== */
+
+        .no-search {
+
+            display: none;
+
+            padding:
+                40px 20px;
+
+            text-align: center;
+        }
+
+
+        .no-search p {
+
+            color: #7d8881;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+
+            margin-top: 20px;
+
+            text-align: center;
+
+            color: #98a29c;
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+           MODAL OVERLAY
+        ===================================================== */
+
+        .modal-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 2000;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(12, 27, 19, 0.55);
+
+            backdrop-filter: blur(5px);
+
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+
+        .modal-overlay.show {
+
+            display: flex;
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal {
+
+            width: 100%;
+
+            max-width: 480px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            background: #ffffff;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 25px 70px
+                rgba(0, 0, 0, 0.2);
+
+            animation:
+                modalIn 0.2s ease;
+        }
+
+
+        @keyframes modalIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(15px)
+                    scale(0.98);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        .modal-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding:
+                19px 21px;
+
+            border-bottom:
+                1px solid #edf1ee;
+        }
+
+
+        .modal-header h3 {
+
+            color: #26342c;
+
+            font-size: 15px;
+
+            font-weight: 900;
+        }
+
+
+        .modal-close {
+
+            width: 32px;
+
+            height: 32px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #f3f6f4;
+
+            color: #58655e;
+
+            cursor: pointer;
+
+            font-size: 17px;
+        }
+
+
+        .modal-close:hover {
+
+            background: #e8eeea;
+        }
+
+
+        .modal-body {
+
+            padding: 22px;
+        }
+
+
+        .modal-footer {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 9px;
+
+            padding:
+                15px 21px;
+
+            border-top:
+                1px solid #edf1ee;
+        }
+
+
+        /* =====================================================
+           DETAIL VIEW
+        ===================================================== */
+
+        .detail-logo {
+
+            width: 80px;
+
+            height: 80px;
+
+            margin:
+                0 auto 17px;
+
+            display: block;
+        }
+
+
+        .detail-logo img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+        }
+
+
+        .detail-name {
+
+            text-align: center;
+
+            color: #08783f;
+
+            font-size: 20px;
+
+            font-weight: 900;
+
+            margin-bottom: 20px;
+        }
+
+
+        .detail-list {
+
+            display: grid;
+
+            gap: 10px;
+        }
+
+
+        .detail-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding:
+                11px 12px;
+
+            border-radius: 8px;
+
+            background: #f7faf8;
+        }
+
+
+        .detail-label {
+
+            color: #7a857e;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .detail-value {
+
+            color: #29362f;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            text-align: right;
+
+            word-break: break-word;
+        }
+
+
+        /* =====================================================
+           EDIT FORM
+        ===================================================== */
+
+        .edit-field {
+
+            margin-bottom: 16px;
+        }
+
+
+        .edit-field:last-child {
+
+            margin-bottom: 0;
+        }
+
+
+        .edit-field label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #29362f;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+
+        .edit-input {
+
+            width: 100%;
+
+            height: 46px;
+
+            padding:
+                0 12px;
+
+            border:
+                1px solid #d9e3dd;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            color: #29362f;
+
+            background: #ffffff;
+
+            font-size: 12px;
+        }
+
+
+        .edit-input:focus {
+
+            border-color: #08783f;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(8, 120, 63, 0.08);
+        }
+
+
+        .edit-sex {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 8px;
+        }
+
+
+        .edit-sex label {
+
+            margin: 0;
+
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid #d9e3dd;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+        }
+
+
+        .edit-sex input {
+
+            display: none;
+        }
+
+
+        .edit-sex input:checked + label {
+
+            border-color: #08783f;
+
+            background: #eaf6ef;
+
+            color: #08783f;
+        }
+
+
+        /* =====================================================
+           MODAL BUTTONS
+        ===================================================== */
+
+        .modal-button {
+
+            height: 42px;
+
+            padding:
+                0 16px;
+
+            border-radius: 8px;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+
+        .modal-button:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+        }
+
+
+        .modal-cancel {
+
+            border:
+                1px solid #d5ded9;
+
+            background: #ffffff;
+
+            color: #59665f;
+        }
+
+
+        .modal-save {
+
+            border: none;
+
+            background: #08783f;
+
+            color: #ffffff;
+        }
+
+
+        .modal-save:hover {
+
+            background: #075f32;
+        }
+
+
+        .modal-delete {
+
+            border: none;
+
+            background: #c62828;
+
+            color: #ffffff;
+        }
+
+
+        .modal-delete:hover {
+
+            background: #a91f1f;
+        }
+
+
+        /* =====================================================
+           CONFIRMATION MODAL
+        ===================================================== */
+
+        .confirm-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            margin:
+                0 auto 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #fff0f0;
+
+            color: #c62828;
+
+            font-size: 24px;
+        }
+
+
+        .confirm-text {
+
+            text-align: center;
+        }
+
+
+        .confirm-text h3 {
+
+            color: #29362f;
+
+            font-size: 16px;
+
+            font-weight: 900;
+        }
+
+
+        .confirm-text p {
+
+            margin-top: 8px;
+
+            color: #7d8881;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+
+            position: fixed;
+
+            right: 22px;
+
+            bottom: 22px;
+
+            z-index: 5000;
+
+            min-width: 270px;
+
+            max-width: 400px;
+
+            padding:
+                14px 17px;
+
+            border-radius: 10px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #dce6df;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0, 0, 0, 0.13);
+
+            display: none;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+
+        .toast.show {
+
+            display: flex;
+
+            animation:
+                toastIn 0.25s ease;
+        }
+
+
+        .toast.success {
+
+            border-left:
+                4px solid #08783f;
+
+            color: #126637;
+        }
+
+
+        .toast.error {
+
+            border-left:
+                4px solid #c62828;
+
+            color: #a52222;
+        }
+
+
+        @keyframes toastIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(10px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* =====================================================
+           PRINT
+        ===================================================== */
+
+        @media print {
+
+            @page {
+
+                size: A4;
+
+                margin: 12mm;
+            }
+
+
+            html,
+            body {
+
+                background: #ffffff !important;
+
+                color: #000000 !important;
+            }
+
+
+            body {
+
+                overflow: visible !important;
+            }
+
+
+            .top-header,
+            .back-row,
+            .toolbar,
+            .footer,
+            .modal-overlay,
+            .toast,
+            .actions-cell,
+            .actions-column,
+            .loading-state,
+            .empty-state,
+            .no-search {
+
+                display: none !important;
+            }
+
+
+            .page {
+
+                padding: 0 !important;
+
+                min-height: auto !important;
+            }
+
+
+            .container {
+
+                max-width: none !important;
+
+                width: 100% !important;
+            }
+
+
+            .page-hero {
+
+                display: block !important;
+
+                margin-bottom: 12px !important;
+
+                padding: 10px 0 15px !important;
+
+                border: none !important;
+
+                border-bottom:
+                    2px solid #08783f !important;
+
+                border-radius: 0 !important;
+
+                box-shadow: none !important;
+            }
+
+
+            .hero-content {
+
+                display: flex !important;
+
+                justify-content: flex-start !important;
+
+                align-items: center !important;
+            }
+
+
+            .hero-logo {
+
+                width: 75px !important;
+
+                height: 75px !important;
+            }
+
+
+            .hero-text h1 {
+
+                font-size: 24px !important;
+
+                color: #08783f !important;
+            }
+
+
+            .hero-text h2 {
+
+                font-size: 13px !important;
+            }
+
+
+            .hero-text p {
+
+                font-size: 9px !important;
+            }
+
+
+            .record-stat {
+
+                display: none !important;
+            }
+
+
+            .table-card {
+
+                border: none !important;
+
+                border-radius: 0 !important;
+
+                box-shadow: none !important;
+
+                overflow: visible !important;
+            }
+
+
+            .table-wrapper {
+
+                overflow: visible !important;
+            }
+
+
+            table {
+
+                width: 100% !important;
+
+                min-width: 0 !important;
+
+                border-collapse: collapse !important;
+            }
+
+
+            thead {
+
+                background: #08783f !important;
+
+                -webkit-print-color-adjust: exact;
+
+                print-color-adjust: exact;
+            }
+
+
+            th {
+
+                color: #ffffff !important;
+
+                font-size: 8px !important;
+
+                padding: 8px 6px !important;
+
+                -webkit-print-color-adjust: exact;
+
+                print-color-adjust: exact;
+            }
+
+
+            td {
+
+                font-size: 8px !important;
+
+                padding: 7px 6px !important;
+
+                color: #222222 !important;
+            }
+
+
+            tbody tr {
+
+                page-break-inside: avoid;
+            }
+
+
+            .sex-badge {
+
+                padding: 3px 6px !important;
+
+                font-size: 7px !important;
+
+                -webkit-print-color-adjust: exact;
+
+                print-color-adjust: exact;
+            }
+
+
+            .hero-logo img {
+
+                display: block !important;
+
+                visibility: visible !important;
+            }
+
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .hero-content {
+
+                align-items: flex-start;
+            }
+
+
+            .record-stat {
+
+                min-width: 125px;
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 650px) {
+
+            .top-header {
+
+                height: 64px;
+
+                padding:
+                    0 14px;
+            }
+
+
+            .header-logo {
+
+                width: 41px;
+
+                height: 41px;
+            }
+
+
+            .header-title strong {
+
+                font-size: 10px;
+            }
+
+
+            .header-title span {
+
+                font-size: 8px;
+            }
+
+
+            .header-button {
+
+                height: 35px;
+
+                padding:
+                    0 10px;
+
+                font-size: 8px;
+            }
+
+
+            .page {
+
+                padding:
+                    85px 10px 40px;
+            }
+
+
+            .page-hero {
+
+                padding:
+                    20px 17px;
+            }
+
+
+            .hero-content {
+
+                flex-direction: column;
+
+                align-items: center;
+
+                text-align: center;
+            }
+
+
+            .hero-left {
+
+                flex-direction: column;
+
+                gap: 10px;
+            }
+
+
+            .hero-logo {
+
+                width: 72px;
+
+                height: 72px;
+            }
+
+
+            .record-stat {
+
+                width: 100%;
+
+                min-width: 0;
+            }
+
+
+            .toolbar {
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .search-box {
+
+                max-width: none;
+            }
+
+
+            .print-button {
+
+                width: 100%;
+            }
+
+
+            .modal {
+
+                max-width: 100%;
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL PHONES
+        ===================================================== */
+
+        @media (max-width: 380px) {
+
+            .header-title {
+
+                display: none;
+            }
+
+
+            .top-header {
+
+                justify-content:
+                    space-between;
+            }
+
+
+            .page {
+
+                padding-left: 7px;
+
+                padding-right: 7px;
+            }
+
+
+            .page-hero {
+
+                border-radius: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         FIXED HEADER
+    ===================================================== -->
+
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <div class="header-logo">
+
+                <img
+                    src="pathfinder-logo.png"
+                    alt="Pathfinder Logo"
+                    onerror="this.style.display='none'"
+                >
+
+            </div>
+
+
+            <div class="header-title">
+
+                <strong>
+                    PATHFINDER REGISTRATION
+                </strong>
+
+                <span>
+                    Peninsula District
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <a
+            href="register.html"
+            class="header-button"
+        >
+
+            REGISTER NOW
+
+        </a>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="page">
+
+        <div class="container">
+
+
+            <!-- BACK -->
+
+            <div class="back-row">
+
+                <a
+                    href="index.html"
+                    class="back-link"
+                >
+
+                    ← Back to Home
+
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 HERO
+            ================================================== -->
+
+            <section class="page-hero">
+
+                <div class="hero-content">
+
+                    <div class="hero-left">
+
+                        <div class="hero-logo">
+
+                            <img
+                                src="pathfinder-logo.png"
+                                alt="Pathfinder Logo"
+                                onerror="this.style.display='none'"
+                            >
+
+                        </div>
+
+
+                        <div class="hero-text">
+
+                            <h1>
+                                Pathfinder Registrations
+                            </h1>
+
+
+                            <h2>
+                                Peninsula District
+                            </h2>
+
+
+                            <p>
+                                View and manage all registered
+                                Pathfinder members.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="record-stat">
+
+                        <strong id="recordCount">
+                            0
+                        </strong>
+
+                        <span>
+                            REGISTERED PATHFINDERS
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 TOOLBAR
+            ================================================== -->
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <span class="search-icon">
+                        🔍
+                    </span>
+
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by name, church, sex, phone or ID..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="printButton"
+                    class="print-button"
+                >
+
+                    🖨 Print / Save PDF
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 TABLE
+            ================================================== -->
+
+            <section class="table-card">
+
+
+                <!-- LOADING -->
+
+                <div
+                    id="loadingState"
+                    class="loading-state"
+                >
+
+                    <div class="loading-spinner"></div>
+
+                    <p>
+                        Loading registrations...
+                    </p>
+
+                </div>
+
+
+                <!-- EMPTY -->
+
+                <div
+                    id="emptyState"
+                    class="empty-state"
+                >
+
+                    <div class="empty-icon">
+                        👥
+                    </div>
+
+
+                    <h3>
+                        No Registrations Found
+                    </h3>
+
+
+                    <p>
+                        There are currently no Pathfinder
+                        registrations in the system.
+                    </p>
+
+
+                    <button
+                        type="button"
+                        onclick="window.location.href='register.html'"
+                    >
+
+                        Register Pathfinder
+
+                    </button>
+
+                </div>
+
+
+                <!-- NO SEARCH -->
+
+                <div
+                    id="noSearch"
+                    class="no-search"
+                >
+
+                    <p>
+                        No registrations match your search.
+                    </p>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div
+                    id="tableWrapper"
+                    class="table-wrapper"
+                    style="display:none;"
+                >
+
+                    <table id="registrationTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    #
+                                </th>
+
+                                <th>
+                                    FULL NAME
+                                </th>
+
+                                <th>
+                                    SEX
+                                </th>
+
+                                <th>
+                                    CHURCH
+                                </th>
+
+                                <th>
+                                    PHONE
+                                </th>
+
+                                <th class="actions-column">
+                                    ACTIONS
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="registrationBody"
+                        >
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <div class="footer">
+
+                Peninsula District Pathfinder Registration
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         VIEW MODAL
+    ===================================================== -->
+
+    <div
+        id="viewModal"
+        class="modal-overlay"
+    >
+
+        <div class="modal">
+
+
+            <div class="modal-header">
+
+                <h3>
+                    Pathfinder Details
+                </h3>
+
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    onclick="closeModal('viewModal')"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div
+                id="viewModalBody"
+                class="modal-body"
+            >
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="modal-button modal-cancel"
+                    onclick="closeModal('viewModal')"
+                >
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         EDIT MODAL
+    ===================================================== -->
+
+    <div
+        id="editModal"
+        class="modal-overlay"
+    >
+
+        <div class="modal">
+
+
+            <div class="modal-header">
+
+                <h3>
+                    Edit Registration
+                </h3>
+
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    onclick="closeModal('editModal')"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+
+                <input
+                    type="hidden"
+                    id="editRow"
+                >
+
+
+                <div class="edit-field">
+
+                    <label for="editFullName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editFullName"
+                        class="edit-input"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="edit-field">
+
+                    <label>
+                        Sex
+                    </label>
+
+
+                    <div class="edit-sex">
+
+
+                        <div>
+
+                            <input
+                                type="radio"
+                                id="editMale"
+                                name="editSex"
+                                value="Male"
+                            >
+
+                            <label for="editMale">
+                                Male
+                            </label>
+
+                        </div>
+
+
+                        <div>
+
+                            <input
+                                type="radio"
+                                id="editFemale"
+                                name="editSex"
+                                value="Female"
+                            >
+
+                            <label for="editFemale">
+                                Female
+                            </label>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <div class="edit-field">
+
+                    <label for="editChurch">
+                        Church
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editChurch"
+                        class="edit-input"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="edit-field">
+
+                    <label for="editPhone">
+                        Phone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="editPhone"
+                        class="edit-input"
+                        placeholder="XX-XXX-XXX"
+                        maxlength="10"
+                        inputmode="numeric"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer">
+
+
+                <button
+                    type="button"
+                    class="modal-button modal-cancel"
+                    onclick="closeModal('editModal')"
+                >
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="updateButton"
+                    class="modal-button modal-save"
+                >
+
+                    Save Changes
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         DELETE CONFIRMATION MODAL
+    ===================================================== -->
+
+    <div
+        id="deleteModal"
+        class="modal-overlay"
+    >
+
+        <div class="modal">
+
+
+            <div class="modal-header">
+
+                <h3>
+                    Delete Registration
+                </h3>
+
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    onclick="closeModal('deleteModal')"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+
+                <div class="confirm-icon">
+                    🗑
+                </div>
+
+
+                <div class="confirm-text">
+
+                    <h3>
+                        Are you sure?
+                    </h3>
+
+
+                    <p>
+
+                        You are about to delete the registration
+                        for <strong id="deleteName"></strong>.
+
+                        This action cannot be undone.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+
+                <button
+                    type="button"
+                    class="modal-button modal-cancel"
+                    onclick="closeModal('deleteModal')"
+                >
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="confirmDeleteButton"
+                    class="modal-button modal-delete"
+                >
+
+                    Delete
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         TOAST
+    ===================================================== -->
+
+    <div
+        id="toast"
+        class="toast"
+    >
+    </div>
+
+
+    <!-- =====================================================
+         CONFIG
+    ===================================================== -->
+
+    <script src="config.js"></script>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* =====================================================
+           GLOBAL DATA
+        ===================================================== */
+
+        let registrations = [];
+
+        let currentDeleteIndex = null;
+
+
+        /* =====================================================
+           ELEMENTS
+        ===================================================== */
+
+        const registrationBody =
+            document.getElementById(
+                "registrationBody"
+            );
+
+
+        const loadingState =
+            document.getElementById(
+                "loadingState"
+            );
+
+
+        const emptyState =
+            document.getElementById(
+                "emptyState"
+            );
+
+
+        const noSearch =
+            document.getElementById(
+                "noSearch"
+            );
+
+
+        const tableWrapper =
+            document.getElementById(
+                "tableWrapper"
+            );
+
+
+        const recordCount =
+            document.getElementById(
+                "recordCount"
+            );
+
+
+        const searchInput =
+            document.getElementById(
+                "searchInput"
+            );
+
+
+        const printButton =
+            document.getElementById(
+                "printButton"
+            );
+
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+
+        const updateButton =
+            document.getElementById(
+                "updateButton"
+            );
+
+
+        const confirmDeleteButton =
+            document.getElementById(
+                "confirmDeleteButton"
+            );
+
+
+        /* =====================================================
+           CONFIGURATION CHECK
+        ===================================================== */
+
+        function checkConfiguration() {
+
+            if (
+                typeof SCRIPT_URL ===
+                "undefined" ||
+                !SCRIPT_URL
+            ) {
+
+                showToast(
+                    "SCRIPT_URL is missing from config.js.",
+                    "error"
+                );
+
+                return false;
+            }
+
+            return true;
+        }
+
+
+        /* =====================================================
+           ESCAPE HTML
+        ===================================================== */
+
+        function escapeHTML(value) {
+
+            if (
+                value === null ||
+                value === undefined
+            ) {
+
+                return "";
+            }
+
+
+            return String(value)
+
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+        }
+
+
+        /* =====================================================
+           CLEAN PHONE
+        ===================================================== */
+
+        function cleanPhone(value) {
+
+            if (
+                value === null ||
+                value === undefined
+            ) {
+
+                return "";
+            }
+
+
+            let phone =
+                String(value).trim();
+
+
+            phone =
+                phone.replace(
+                    /^\+232\s*/i,
+                    ""
+                );
+
+
+            phone =
+                phone.replace(
+                    /\D/g,
+                    ""
+                );
+
+
+            if (
+                phone.length > 8
+            ) {
+
+                phone =
+                    phone.slice(-8);
+            }
+
+
+            return phone;
+        }
+
+
+        /* =====================================================
+           DISPLAY PHONE
+        ===================================================== */
+
+        function displayPhone(value) {
+
+            const phone =
+                cleanPhone(value);
+
+
+            if (!phone) {
+
+                return "";
+            }
+
+
+            return "+232 " + phone;
+        }
+
+
+        /* =====================================================
+           FORMAT PHONE
+        ===================================================== */
+
+        function formatPhoneForInput(value) {
+
+            let phone =
+                cleanPhone(value);
+
+
+            if (
+                phone.length > 5
+            ) {
+
+                return (
+                    phone.substring(0, 2) +
+                    "-" +
+                    phone.substring(2, 5) +
+                    "-" +
+                    phone.substring(5, 8)
+                );
+
+            }
+
+
+            if (
+                phone.length > 2
+            ) {
+
+                return (
+                    phone.substring(0, 2) +
+                    "-" +
+                    phone.substring(2, 5)
+                );
+
+            }
+
+
+            return phone;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        function showToast(
+            text,
+            type = "success"
+        ) {
+
+            toast.textContent =
+                text;
+
+
+            toast.className =
+                "toast " +
+                type +
+                " show";
+
+
+            clearTimeout(
+                showToast.timer
+            );
+
+
+            showToast.timer =
+                setTimeout(
+                    function() {
+
+                        toast.className =
+                            "toast";
+
+                    },
+                    3500
+                );
+        }
+
+
+        /* =====================================================
+           OPEN MODAL
+        ===================================================== */
+
+        function openModal(id) {
+
+            const modal =
+                document.getElementById(
+                    id
+                );
+
+
+            if (!modal) {
+
+                return;
+            }
+
+
+            modal.classList.add(
+                "show"
+            );
+
+
+            document.body.style.overflow =
+                "hidden";
+        }
+
+
+        /* =====================================================
+           CLOSE MODAL
+        ===================================================== */
+
+        function closeModal(id) {
+
+            const modal =
+                document.getElementById(
+                    id
+                );
+
+
+            if (!modal) {
+
+                return;
+            }
+
+
+            modal.classList.remove(
+                "show"
+            );
+
+
+            if (
+                !document.querySelector(
+                    ".modal-overlay.show"
+                )
+            ) {
+
+                document.body.style.overflow =
+                    "";
+
+            }
+        }
+
+
+        /* =====================================================
+           NORMALIZE REGISTRATION
+        ===================================================== */
+
+        function normalizeRegistration(item) {
+
+            if (
+                !item ||
+                typeof item !== "object"
+            ) {
+
+                return null;
+            }
+
+
+            let row =
+                item.row ??
+                item.rowNumber ??
+                item.sheetRow ??
+                item._row ??
+                item.rowIndex ??
+                null;
+
+
+            if (
+                row !== null &&
+                row !== "" &&
+                !isNaN(
+                    Number(row)
+                )
+            ) {
+
+                row =
+                    Number(row);
+
+            }
+
+            else {
+
+                row = null;
+
+            }
+
+
+            return {
+
+                row:
+                    row,
+
+                id:
+                    item.id ??
+                    item.ID ??
+                    item.registrationId ??
+                    item["Registration ID"] ??
+                    "",
+
+                fullName:
+                    item.fullName ??
+                    item.FullName ??
+                    item["Full Name"] ??
+                    item.name ??
+                    item.Name ??
+                    "",
+
+                sex:
+                    item.sex ??
+                    item.Sex ??
+                    "",
+
+                church:
+                    item.church ??
+                    item.Church ??
+                    "",
+
+                phone:
+                    cleanPhone(
+                        item.phone ??
+                        item.Phone ??
+                        item.telephone ??
+                        item.Telephone ??
+                        ""
+                    ),
+
+                date:
+                    item.date ??
+                    item.Date ??
+                    item.timestamp ??
+                    item.Timestamp ??
+                    ""
+
+            };
+
+        }
+
+
+        /* =====================================================
+           GET SHEET ROW
+        ===================================================== */
+
+        function getRegistrationRow(
+            item,
+            index
+        ) {
+
+            if (
+                item &&
+                item.row !== null &&
+                item.row !== undefined &&
+                item.row !== ""
+            ) {
+
+                const row =
+                    Number(
+                        item.row
+                    );
+
+
+                if (
+                    !isNaN(row) &&
+                    row > 0
+                ) {
+
+                    return row;
+
+                }
+
+            }
+
+
+            return (
+                Number(index) + 2
+            );
+        }
+
+
+        /* =====================================================
+           LOAD REGISTRATIONS
+        ===================================================== */
+
+        async function loadRegistrations() {
+
+            if (
+                !checkConfiguration()
+            ) {
+
+                loadingState.style.display =
+                    "none";
+
+                tableWrapper.style.display =
+                    "none";
+
+                emptyState.style.display =
+                    "block";
+
+                return;
+            }
+
+
+            loadingState.style.display =
+                "block";
+
+
+            tableWrapper.style.display =
+                "none";
+
+
+            emptyState.style.display =
+                "none";
+
+
+            noSearch.style.display =
+                "none";
+
+
+            try {
+
+                const url =
+                    SCRIPT_URL +
+                    "?action=getRegistrations&_=" +
+                    Date.now();
+
+
+                const response =
+                    await fetch(
+                        url,
+                        {
+                            method: "GET",
+                            mode: "cors",
+                            cache: "no-store"
+                        }
+                    );
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        "Server returned HTTP " +
+                        response.status
+                    );
+
+                }
+
+
+                const responseText =
+                    await response.text();
+
+
+                let result;
+
+
+                try {
+
+                    result =
+                        JSON.parse(
+                            responseText
+                        );
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "Invalid JSON:",
+                        responseText
+                    );
+
+
+                    throw new Error(
+                        "The server did not return valid JSON."
+                    );
+
+                }
+
+
+                console.log(
+                    "Registration response:",
+                    result
+                );
+
+
+                if (
+                    result.success === false
+                ) {
+
+                    throw new Error(
+                        result.message ||
+                        "Unable to load registrations."
+                    );
+                }
+
+
+                let data =
+                    result.data ??
+                    result.registrations ??
+                    result.records ??
+                    [];
+
+
+                if (
+                    !Array.isArray(data)
+                ) {
+
+                    data = [];
+
+                }
+
+
+                registrations =
+                    data
+
+                        .map(
+                            normalizeRegistration
+                        )
+
+                        .filter(
+                            function(item) {
+
+                                return item !== null;
+
+                            }
+                        );
+
+
+                recordCount.textContent =
+                    registrations.length;
+
+
+                loadingState.style.display =
+                    "none";
+
+
+                if (
+                    registrations.length === 0
+                ) {
+
+                    registrationBody.innerHTML =
+                        "";
+
+                    tableWrapper.style.display =
+                        "none";
+
+                    noSearch.style.display =
+                        "none";
+
+                    emptyState.style.display =
+                        "block";
+
+                    return;
+                }
+
+
+                emptyState.style.display =
+                    "none";
+
+
+                tableWrapper.style.display =
+                    "block";
+
+
+                searchInput.value =
+                    "";
+
+
+                renderRegistrations(
+                    registrations
+                );
+
+            }
+
+
+            catch (error) {
+
+                console.error(
+                    "Load error:",
+                    error
+                );
+
+
+                loadingState.style.display =
+                    "none";
+
+
+                tableWrapper.style.display =
+                    "none";
+
+
+                noSearch.style.display =
+                    "none";
+
+
+                emptyState.style.display =
+                    "block";
+
+
+                const heading =
+                    emptyState.querySelector(
+                        "h3"
+                    );
+
+
+                const paragraph =
+                    emptyState.querySelector(
+                        "p"
+                    );
+
+
+                if (heading) {
+
+                    heading.textContent =
+                        "Unable to Load Registrations";
+
+                }
+
+
+                if (paragraph) {
+
+                    paragraph.textContent =
+                        error.message ||
+                        "Please check your internet connection and try again.";
+
+                }
+
+            }
+
+        }
+
+
+        /* =====================================================
+           RENDER TABLE
+        ===================================================== */
+
+        function renderRegistrations(data) {
+
+            registrationBody.innerHTML =
+                "";
+
+
+            noSearch.style.display =
+                "none";
+
+
+            if (
+                !Array.isArray(data) ||
+                data.length === 0
+            ) {
+
+                tableWrapper.style.display =
+                    "none";
+
+
+                noSearch.style.display =
+                    "block";
+
+
+                return;
+            }
+
+
+            tableWrapper.style.display =
+                "block";
+
+
+            data.forEach(
+                function(
+                    item,
+                    displayIndex
+                ) {
+
+
+                    const originalIndex =
+                        registrations.indexOf(
+                            item
+                        );
+
+
+                    const safeIndex =
+                        originalIndex >= 0
+                            ? originalIndex
+                            : -1;
+
+
+                    const tr =
+                        document.createElement(
+                            "tr"
+                        );
+
+
+                    const sex =
+                        String(
+                            item.sex || ""
+                        ).trim();
+
+
+                    let sexClass =
+                        "sex-male";
+
+
+                    if (
+                        sex.toLowerCase() ===
+                        "female"
+                    ) {
+
+                        sexClass =
+                            "sex-female";
+                    }
+
+
+                    tr.innerHTML = `
+
+                        <td class="number-cell">
+
+                            ${displayIndex + 1}
+
+                        </td>
+
+
+                        <td class="name-cell">
+
+                            ${escapeHTML(
+                                item.fullName
+                            )}
+
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                class="sex-badge ${sexClass}"
+                            >
+
+                                ${escapeHTML(
+                                    item.sex
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            ${escapeHTML(
+                                item.church
+                            )}
+
+                        </td>
+
+
+                        <td class="phone-cell">
+
+                            ${escapeHTML(
+                                displayPhone(
+                                    item.phone
+                                )
+                            )}
+
+                        </td>
+
+
+                        <td class="actions-cell">
+
+                            <div
+                                class="action-buttons"
+                            >
+
+
+                                <button
+                                    type="button"
+                                    class="action-button view-action"
+                                    title="View Registration"
+                                    onclick="viewRegistrationByItem(${safeIndex})"
+                                    ${safeIndex < 0 ? "disabled" : ""}
+                                >
+
+                                    👁
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="action-button edit-action"
+                                    title="Edit Registration"
+                                    onclick="editRegistrationByItem(${safeIndex})"
+                                    ${safeIndex < 0 ? "disabled" : ""}
+                                >
+
+                                    ✏
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="action-button delete-action"
+                                    title="Delete Registration"
+                                    onclick="deleteRegistrationByItem(${safeIndex})"
+                                    ${safeIndex < 0 ? "disabled" : ""}
+                                >
+
+                                    🗑
+
+                                </button>
+
+
+                            </div>
+
+                        </td>
+
+                    `;
+
+
+                    registrationBody.appendChild(
+                        tr
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           SEARCH
+        ===================================================== */
+
+        searchInput.addEventListener(
+            "input",
+            function() {
+
+                const query =
+                    this.value
+                        .trim()
+                        .toLowerCase();
+
+
+                if (!query) {
+
+                    renderRegistrations(
+                        registrations
+                    );
+
+                    return;
+                }
+
+
+                const filtered =
+                    registrations.filter(
+                        function(item) {
+
+                            return (
+
+                                String(
+                                    item.fullName || ""
+                                )
+                                .toLowerCase()
+                                .includes(query)
+
+                                ||
+
+                                String(
+                                    item.sex || ""
+                                )
+                                .toLowerCase()
+                                .includes(query)
+
+                                ||
+
+                                String(
+                                    item.church || ""
+                                )
+                                .toLowerCase()
+                                .includes(query)
+
+                                ||
+
+                                String(
+                                    item.phone || ""
+                                )
+                                .toLowerCase()
+                                .includes(query)
+
+                                ||
+
+                                String(
+                                    item.id || ""
+                                )
+                                .toLowerCase()
+                                .includes(query)
+
+                            );
+
+                        }
+                    );
+
+
+                if (
+                    filtered.length === 0
+                ) {
+
+                    registrationBody.innerHTML =
+                        "";
+
+                    tableWrapper.style.display =
+                        "none";
+
+                    noSearch.style.display =
+                        "block";
+
+                    return;
+                }
+
+
+                renderRegistrations(
+                    filtered
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           VIEW
+        ===================================================== */
+
+        function viewRegistrationByItem(index) {
+
+            if (
+                index < 0 ||
+                index >= registrations.length
+            ) {
+
+                showToast(
+                    "Registration could not be found.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            const item =
+                registrations[index];
+
+
+            const body =
+                document.getElementById(
+                    "viewModalBody"
+                );
+
+
+            body.innerHTML = `
+
+                <div class="detail-logo">
+
+                    <img
+                        src="pathfinder-logo.png"
+                        alt="Pathfinder Logo"
+                    >
+
+                </div>
+
+
+                <div class="detail-name">
+
+                    ${escapeHTML(
+                        item.fullName
+                    )}
+
+                </div>
+
+
+                <div class="detail-list">
+
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+
+                            Registration ID
+
+                        </span>
+
+
+                        <span class="detail-value">
+
+                            ${escapeHTML(
+                                item.id || "N/A"
+                            )}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+
+                            Full Name
+
+                        </span>
+
+
+                        <span class="detail-value">
+
+                            ${escapeHTML(
+                                item.fullName
+                            )}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+
+                            Sex
+
+                        </span>
+
+
+                        <span class="detail-value">
+
+                            ${escapeHTML(
+                                item.sex
+                            )}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+
+                            Church
+
+                        </span>
+
+
+                        <span class="detail-value">
+
+                            ${escapeHTML(
+                                item.church
+                            )}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+
+                            Phone
+
+                        </span>
+
+
+                        <span class="detail-value">
+
+                            ${escapeHTML(
+                                displayPhone(
+                                    item.phone
+                                )
+                            )}
+
+                        </span>
+
+                    </div>
+
+
+                    ${
+                        item.date
+                        ?
+                        `
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+
+                                Registered
+
+                            </span>
+
+
+                            <span class="detail-value">
+
+                                ${escapeHTML(
+                                    item.date
+                                )}
+
+                            </span>
+
+                        </div>
+
+                        `
+                        :
+                        ""
+                    }
+
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+
+                            Sheet Row
+
+                        </span>
+
+
+                        <span class="detail-value">
+
+                            ${escapeHTML(
+                                item.row || "N/A"
+                            )}
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            `;
+
+
+            openModal(
+                "viewModal"
+            );
+
+        }
+
+
+        /* =====================================================
+           EDIT
+        ===================================================== */
+
+        function editRegistrationByItem(index) {
+
+            if (
+                index < 0 ||
+                index >= registrations.length
+            ) {
+
+                showToast(
+                    "Registration could not be found.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            const item =
+                registrations[index];
+
+
+            document.getElementById(
+                "editRow"
+            ).value =
+                index;
+
+
+            document.getElementById(
+                "editFullName"
+            ).value =
+                item.fullName || "";
+
+
+            document.getElementById(
+                "editChurch"
+            ).value =
+                item.church || "";
+
+
+            document.getElementById(
+                "editPhone"
+            ).value =
+                formatPhoneForInput(
+                    item.phone
+                );
+
+
+            document.getElementById(
+                "editMale"
+            ).checked =
+                String(
+                    item.sex || ""
+                ).toLowerCase() ===
+                "male";
+
+
+            document.getElementById(
+                "editFemale"
+            ).checked =
+                String(
+                    item.sex || ""
+                ).toLowerCase() ===
+                "female";
+
+
+            openModal(
+                "editModal"
+            );
+
+        }
+
+
+        /* =====================================================
+           PHONE INPUT
+        ===================================================== */
+
+        document.getElementById(
+            "editPhone"
+        ).addEventListener(
+            "input",
+            function() {
+
+                let value =
+                    this.value.replace(
+                        /\D/g,
+                        ""
+                    );
+
+
+                value =
+                    value.substring(
+                        0,
+                        8
+                    );
+
+
+                this.value =
+                    formatPhoneForInput(
+                        value
+                    );
+
+            }
+        );
+
+
+        /* =====================================================
+           UPDATE
+        ===================================================== */
+
+        updateButton.addEventListener(
+            "click",
+            async function() {
+
+                const index =
+                    Number(
+                        document.getElementById(
+                            "editRow"
+                        ).value
+                    );
+
+
+                const item =
+                    registrations[index];
+
+
+                if (!item) {
+
+                    showToast(
+                        "Registration could not be found.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                const fullName =
+                    document.getElementById(
+                        "editFullName"
+                    ).value.trim();
+
+
+                const church =
+                    document.getElementById(
+                        "editChurch"
+                    ).value.trim();
+
+
+                const phone =
+                    cleanPhone(
+                        document.getElementById(
+                            "editPhone"
+                        ).value
+                    );
+
+
+                const sexInput =
+                    document.querySelector(
+                        'input[name="editSex"]:checked'
+                    );
+
+
+                const sex =
+                    sexInput
+                        ? sexInput.value
+                        : "";
+
+
+                if (
+                    !fullName ||
+                    !church ||
+                    !sex
+                ) {
+
+                    showToast(
+                        "Please complete all required fields.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                if (
+                    phone.length !== 8
+                ) {
+
+                    showToast(
+                        "Please enter a valid 8-digit Sierra Leone phone number.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                if (
+                    !checkConfiguration()
+                ) {
+
+                    return;
+                }
+
+
+                const row =
+                    getRegistrationRow(
+                        item,
+                        index
+                    );
+
+
+                if (
+                    !row ||
+                    row < 2
+                ) {
+
+                    showToast(
+                        "The Google Sheet row could not be identified.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                updateButton.disabled =
+                    true;
+
+
+                updateButton.textContent =
+                    "Saving...";
+
+
+                try {
+
+                    const data = {
+
+                        action:
+                            "updateRegistration",
+
+                        row:
+                            row,
+
+                        rowNumber:
+                            row,
+
+                        sheetRow:
+                            row,
+
+                        id:
+                            item.id || "",
+
+                        registrationId:
+                            item.id || "",
+
+                        fullName:
+                            fullName,
+
+                        sex:
+                            sex,
+
+                        church:
+                            church,
+
+                        phone:
+                            phone
+
+                    };
+
+
+                    const response =
+                        await fetch(
+                            SCRIPT_URL,
+                            {
+
+                                method:
+                                    "POST",
+
+                                mode:
+                                    "cors",
+
+                                headers:
+                                    {
+                                        "Content-Type":
+                                            "text/plain;charset=utf-8"
+                                    },
+
+                                body:
+                                    JSON.stringify(
+                                        data
+                                    )
+
+                            }
+                        );
+
+
+                    if (
+                        !response.ok
+                    ) {
+
+                        throw new Error(
+                            "Server returned HTTP " +
+                            response.status
+                        );
+
+                    }
+
+
+                    const responseText =
+                        await response.text();
+
+
+                    let result;
+
+
+                    try {
+
+                        result =
+                            JSON.parse(
+                                responseText
+                            );
+
+                    }
+
+                    catch (error) {
+
+                        console.error(
+                            "Update response:",
+                            responseText
+                        );
+
+
+                        throw new Error(
+                            "The server returned an invalid response."
+                        );
+
+                    }
+
+
+                    if (
+                        result.success === true ||
+                        result.success === "true"
+                    ) {
+
+                        closeModal(
+                            "editModal"
+                        );
+
+
+                        showToast(
+                            "Registration updated successfully.",
+                            "success"
+                        );
+
+
+                        await loadRegistrations();
+
+                    }
+
+                    else {
+
+                        throw new Error(
+                            result.message ||
+                            "Unable to update registration."
+                        );
+
+                    }
+
+                }
+
+
+                catch (error) {
+
+                    console.error(
+                        "Update error:",
+                        error
+                    );
+
+
+                    showToast(
+                        error.message ||
+                        "Unable to update registration.",
+                        "error"
+                    );
+
+                }
+
+
+                finally {
+
+                    updateButton.disabled =
+                        false;
+
+
+                    updateButton.textContent =
+                        "Save Changes";
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           DELETE
+        ===================================================== */
+
+        function deleteRegistrationByItem(index) {
+
+            if (
+                index < 0 ||
+                index >= registrations.length
+            ) {
+
+                showToast(
+                    "Registration could not be found.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            const item =
+                registrations[index];
+
+
+            currentDeleteIndex =
+                index;
+
+
+            document.getElementById(
+                "deleteName"
+            ).textContent =
+                item.fullName ||
+                "this Pathfinder";
+
+
+            openModal(
+                "deleteModal"
+            );
+
+        }
+
+
+        /* =====================================================
+           CONFIRM DELETE
+        ===================================================== */
+
+        confirmDeleteButton.addEventListener(
+            "click",
+            async function() {
+
+                if (
+                    currentDeleteIndex ===
+                    null
+                ) {
+
+                    return;
+                }
+
+
+                const item =
+                    registrations[
+                        currentDeleteIndex
+                    ];
+
+
+                if (!item) {
+
+                    closeModal(
+                        "deleteModal"
+                    );
+
+
+                    currentDeleteIndex =
+                        null;
+
+
+                    return;
+                }
+
+
+                if (
+                    !checkConfiguration()
+                ) {
+
+                    return;
+                }
+
+
+                const row =
+                    getRegistrationRow(
+                        item,
+                        currentDeleteIndex
+                    );
+
+
+                if (
+                    !row ||
+                    row < 2
+                ) {
+
+                    showToast(
+                        "The Google Sheet row could not be identified.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                confirmDeleteButton.disabled =
+                    true;
+
+
+                confirmDeleteButton.textContent =
+                    "Deleting...";
+
+
+                try {
+
+                    const data = {
+
+                        action:
+                            "deleteRegistration",
+
+                        row:
+                            row,
+
+                        rowNumber:
+                            row,
+
+                        sheetRow:
+                            row,
+
+                        id:
+                            item.id || "",
+
+                        registrationId:
+                            item.id || "",
+
+                        fullName:
+                            item.fullName || ""
+
+                    };
+
+
+                    const response =
+                        await fetch(
+                            SCRIPT_URL,
+                            {
+
+                                method:
+                                    "POST",
+
+                                mode:
+                                    "cors",
+
+                                headers:
+                                    {
+                                        "Content-Type":
+                                            "text/plain;charset=utf-8"
+                                    },
+
+                                body:
+                                    JSON.stringify(
+                                        data
+                                    )
+
+                            }
+                        );
+
+
+                    if (
+                        !response.ok
+                    ) {
+
+                        throw new Error(
+                            "Server returned HTTP " +
+                            response.status
+                        );
+
+                    }
+
+
+                    const responseText =
+                        await response.text();
+
+
+                    let result;
+
+
+                    try {
+
+                        result =
+                            JSON.parse(
+                                responseText
+                            );
+
+                    }
+
+                    catch (error) {
+
+                        console.error(
+                            "Delete response:",
+                            responseText
+                        );
+
+
+                        throw new Error(
+                            "The server returned an invalid response."
+                        );
+
+                    }
+
+
+                    if (
+                        result.success === true ||
+                        result.success === "true"
+                    ) {
+
+                        closeModal(
+                            "deleteModal"
+                        );
+
+
+                        showToast(
+                            "Registration deleted successfully.",
+                            "success"
+                        );
+
+
+                        currentDeleteIndex =
+                            null;
+
+
+                        await loadRegistrations();
+
+                    }
+
+                    else {
+
+                        throw new Error(
+                            result.message ||
+                            "Unable to delete registration."
+                        );
+
+                    }
+
+                }
+
+
+                catch (error) {
+
+                    console.error(
+                        "Delete error:",
+                        error
+                    );
+
+
+                    showToast(
+                        error.message ||
+                        "Unable to delete registration.",
+                        "error"
+                    );
+
+                }
+
+
+                finally {
+
+                    confirmDeleteButton.disabled =
+                        false;
+
+
+                    confirmDeleteButton.textContent =
+                        "Delete";
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           PRINT
+        ===================================================== */
+
+        printButton.addEventListener(
+            "click",
+            function() {
+
+                if (
+                    registrations.length ===
+                    0
+                ) {
+
+                    showToast(
+                        "There are no registrations to print.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                window.print();
+
+            }
+        );
+
+
+        /* =====================================================
+           CLOSE MODAL OUTSIDE
+        ===================================================== */
+
+        document
+            .querySelectorAll(
+                ".modal-overlay"
+            )
+            .forEach(
+                function(modal) {
+
+                    modal.addEventListener(
+                        "click",
+                        function(event) {
+
+                            if (
+                                event.target ===
+                                modal
+                            ) {
+
+                                closeModal(
+                                    modal.id
+                                );
+
+                            }
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           ESCAPE KEY
+        ===================================================== */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key !==
+                    "Escape"
+                ) {
+
+                    return;
+                }
+
+
+                document
+                    .querySelectorAll(
+                        ".modal-overlay.show"
+                    )
+                    .forEach(
+                        function(modal) {
+
+                            closeModal(
+                                modal.id
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =====================================================
+           INITIAL LOAD
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                loadRegistrations();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

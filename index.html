@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#08783f"
+    >
+
+    <meta
+        name="description"
+        content="Peninsula District Pathfinder Registration Portal"
+    >
+
+    <title>
+        Pathfinder Club | Peninsula District
+    </title>
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #ffffff;
+
+            color: #17221b;
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           MAIN PAGE
+        ===================================================== */
+
+        .page {
+
+            width: 100%;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px 20px;
+
+            background: #ffffff;
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .container {
+
+            width: 100%;
+
+            max-width: 520px;
+
+            text-align: center;
+
+            margin: 0 auto;
+        }
+
+
+        /* =====================================================
+           LOGO AREA
+        ===================================================== */
+
+        .logo-area {
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            margin-bottom: 28px;
+        }
+
+
+        .logo {
+
+            width: 190px;
+
+            height: 190px;
+
+            object-fit: contain;
+
+            display: block;
+
+            background: transparent;
+
+            filter:
+                drop-shadow(
+                    0 10px 20px
+                    rgba(0, 0, 0, 0.08)
+                );
+        }
+
+
+        /* =====================================================
+           TITLE
+        ===================================================== */
+
+        .club-title {
+
+            color: #08783f;
+
+            font-size:
+                clamp(
+                    25px,
+                    6vw,
+                    36px
+                );
+
+            font-weight: 900;
+
+            letter-spacing: 0.4px;
+
+            line-height: 1.15;
+
+            margin-bottom: 8px;
+        }
+
+
+        .district {
+
+            color: #536158;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =====================================================
+           DECORATIVE LINE
+        ===================================================== */
+
+        .decorative-line {
+
+            width: 55px;
+
+            height: 3px;
+
+            margin: 0 auto 22px;
+
+            background: #08783f;
+
+            border-radius: 10px;
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+        ===================================================== */
+
+        .description {
+
+            max-width: 480px;
+
+            margin: 0 auto 30px;
+
+            color: #68736d;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           BUTTON AREA
+        ===================================================== */
+
+        .buttons {
+
+            width: 100%;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 13px;
+
+            max-width: 430px;
+
+            margin: 0 auto;
+        }
+
+
+        /* =====================================================
+           GENERAL BUTTON
+        ===================================================== */
+
+        .button {
+
+            min-height: 54px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 10px;
+
+            padding: 0 18px;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            letter-spacing: 0.2px;
+
+            transition: all 0.25s ease;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           REGISTER BUTTON
+        ===================================================== */
+
+        .register-button {
+
+            background: #08783f;
+
+            color: #ffffff;
+
+            border: 2px solid #08783f;
+
+            box-shadow:
+                0 8px 22px
+                rgba(8, 120, 63, 0.16);
+        }
+
+
+        .register-button:hover {
+
+            background: #075f32;
+
+            border-color: #075f32;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 28px
+                rgba(8, 120, 63, 0.22);
+        }
+
+
+        /* =====================================================
+           VIEW REGISTRATION BUTTON
+        ===================================================== */
+
+        .view-button {
+
+            background: #ffffff;
+
+            color: #08783f;
+
+            border: 2px solid #08783f;
+        }
+
+
+        .view-button:hover {
+
+            background: #f4faf6;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(8, 120, 63, 0.10);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+
+            margin-top: 38px;
+
+            color: #9aa49e;
+
+            font-size: 9px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .page {
+
+                padding: 30px 18px;
+
+                background: #ffffff;
+            }
+
+
+            .logo {
+
+                width: 175px;
+
+                height: 175px;
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 560px) {
+
+            .page {
+
+                padding: 25px 15px;
+
+                background: #ffffff;
+            }
+
+
+            .container {
+
+                max-width: 430px;
+            }
+
+
+            .logo {
+
+                width: 155px;
+
+                height: 155px;
+
+                margin-bottom: 22px;
+            }
+
+
+            .club-title {
+
+                font-size: 27px;
+            }
+
+
+            .district {
+
+                font-size: 13px;
+
+                margin-bottom: 15px;
+            }
+
+
+            .description {
+
+                font-size: 12px;
+
+                line-height: 1.75;
+
+                margin-bottom: 26px;
+            }
+
+
+            .buttons {
+
+                grid-template-columns: 1fr;
+
+                max-width: 360px;
+
+                gap: 11px;
+            }
+
+
+            .button {
+
+                min-height: 52px;
+            }
+
+
+            .footer {
+
+                margin-top: 30px;
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL PHONES
+        ===================================================== */
+
+        @media (max-width: 360px) {
+
+            .page {
+
+                padding: 20px 12px;
+
+                background: #ffffff;
+            }
+
+
+            .logo {
+
+                width: 135px;
+
+                height: 135px;
+            }
+
+
+            .club-title {
+
+                font-size: 24px;
+            }
+
+
+            .district {
+
+                font-size: 12px;
+            }
+
+
+            .description {
+
+                font-size: 11px;
+            }
+
+
+            .button {
+
+                min-height: 50px;
+
+                font-size: 11px;
+            }
+
+        }
+
+
+        /* =====================================================
+           REDUCED MOTION
+        ===================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+
+                scroll-behavior: auto !important;
+
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         MAIN PAGE
+    ===================================================== -->
+
+    <main class="page">
+
+
+        <div class="container">
+
+
+            <!-- =================================================
+                 PATHFINDER LOGO
+            ================================================== -->
+
+            <div class="logo-area">
+
+                <img
+                    src="pathfinder-logo.png"
+                    alt="Pathfinder Club Logo"
+                    class="logo"
+                    onerror="this.style.display='none';"
+                >
+
+            </div>
+
+
+            <!-- =================================================
+                 TITLE
+            ================================================== -->
+
+            <h1 class="club-title">
+
+                PATHFINDER CLUB
+
+            </h1>
+
+
+            <div class="district">
+
+                Peninsula District
+
+            </div>
+
+
+            <!-- =================================================
+                 DECORATIVE LINE
+            ================================================== -->
+
+            <div class="decorative-line"></div>
+
+
+            <!-- =================================================
+                 DESCRIPTION
+            ================================================== -->
+
+            <p class="description">
+
+                Welcome to the Peninsula District Pathfinder
+                Registration Portal. Register to become part
+                of the Pathfinder Club and discover a journey
+                of faith, leadership, service, friendship
+                and practical learning.
+
+            </p>
+
+
+            <!-- =================================================
+                 BUTTONS
+            ================================================== -->
+
+            <div class="buttons">
+
+
+                <!-- REGISTER -->
+
+                <a
+                    href="register.html"
+                    class="button register-button"
+                >
+
+                    Register Now
+
+                </a>
+
+
+                <!-- VIEW REGISTRATIONS -->
+
+                <a
+                    href="registrations.html"
+                    class="button view-button"
+                >
+
+                    View Registrations
+
+                </a>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 FOOTER
+            ================================================== -->
+
+            <div class="footer">
+
+                Peninsula District Pathfinder Registration Portal
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>S

@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#08783f"
+    >
+
+    <meta
+        name="description"
+        content="Peninsula District Pathfinder Registration"
+    >
+
+    <title>
+        Pathfinder Registration | Peninsula District
+    </title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #ffffff;
+
+            color: #17221b;
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+        }
+
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .top-header {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 72px;
+
+            z-index: 1000;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 5%;
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #e4ebe7;
+
+            box-shadow:
+                0 4px 20px
+                rgba(0, 0, 0, 0.06);
+        }
+
+
+        .header-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            min-width: 0;
+        }
+
+
+        .header-logo {
+
+            width: 47px;
+
+            height: 47px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: transparent;
+
+            border: none;
+        }
+
+
+        .header-logo img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            display: block;
+        }
+
+
+        .header-title {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 2px;
+        }
+
+
+        .header-title strong {
+
+            color: #08783f;
+
+            font-size: 13px;
+
+            font-weight: 900;
+        }
+
+
+        .header-title span {
+
+            color: #758078;
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+
+        .header-button {
+
+            height: 40px;
+
+            padding: 0 15px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 8px;
+
+            background: #08783f;
+
+            color: #ffffff;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+
+            transition: all 0.25s ease;
+        }
+
+
+        .header-button:hover {
+
+            background: #075f32;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .page {
+
+            width: 100%;
+
+            min-height: 100vh;
+
+            padding:
+                105px 20px 60px;
+
+            background: #ffffff;
+        }
+
+
+        .container {
+
+            width: 100%;
+
+            max-width: 720px;
+
+            margin: 0 auto;
+        }
+
+
+        /* =====================================================
+           BACK
+        ===================================================== */
+
+        .back-row {
+
+            margin-bottom: 15px;
+        }
+
+
+        .back-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #08783f;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+
+        .back-link:hover {
+
+            color: #075f32;
+        }
+
+
+        /* =====================================================
+           FORM CARD
+        ===================================================== */
+
+        .form-card {
+
+            background: #ffffff;
+
+            border:
+                1px solid #e2e9e5;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 15px 45px
+                rgba(20, 50, 35, 0.08);
+        }
+
+
+        /* =====================================================
+           FORM HERO
+        ===================================================== */
+
+        .form-hero {
+
+            position: relative;
+
+            padding:
+                32px 30px 28px;
+
+            text-align: center;
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #e8efeb;
+        }
+
+
+        .form-hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+
+            bottom: 0;
+
+            transform:
+                translateX(-50%);
+
+            width: 70px;
+
+            height: 3px;
+
+            background: #08783f;
+
+            border-radius: 5px;
+        }
+
+
+        /* =====================================================
+           LOGO
+        ===================================================== */
+
+        .form-logo {
+
+            width: 105px;
+
+            height: 105px;
+
+            margin:
+                0 auto 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .form-logo img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            display: block;
+        }
+
+
+        /* =====================================================
+           HERO TEXT
+        ===================================================== */
+
+        .form-hero h1 {
+
+            color: #08783f;
+
+            font-size:
+                clamp(25px, 5vw, 34px);
+
+            line-height: 1.15;
+
+            font-weight: 900;
+        }
+
+
+        .form-hero h2 {
+
+            margin-top: 6px;
+
+            color: #29372f;
+
+            font-size: 16px;
+
+            font-weight: 700;
+        }
+
+
+        .form-hero p {
+
+            max-width: 530px;
+
+            margin:
+                10px auto 0;
+
+            color: #77827b;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           FORM BODY
+        ===================================================== */
+
+        .form-body {
+
+            padding: 32px;
+        }
+
+
+        .form-section {
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =====================================================
+           SECTION HEADING
+        ===================================================== */
+
+        .section-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .section-icon {
+
+            width: 35px;
+
+            height: 35px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: #eaf6ef;
+
+            color: #08783f;
+
+            font-size: 11px;
+
+            font-weight: 900;
+        }
+
+
+        .section-heading-text {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 3px;
+        }
+
+
+        .section-heading-text h3 {
+
+            color: #26342c;
+
+            font-size: 15px;
+
+            font-weight: 900;
+        }
+
+
+        .section-heading-text span {
+
+            color: #89938d;
+
+            font-size: 10px;
+        }
+
+
+        /* =====================================================
+           GRID
+        ===================================================== */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        .full-width {
+
+            grid-column: 1 / -1;
+        }
+
+
+        /* =====================================================
+           FIELD
+        ===================================================== */
+
+        .field {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+
+        .field label {
+
+            color: #29362f;
+
+            font-size: 12px;
+
+            font-weight: 800;
+        }
+
+
+        .required {
+
+            color: #d12f2f;
+        }
+
+
+        /* =====================================================
+           INPUT
+        ===================================================== */
+
+        .input {
+
+            width: 100%;
+
+            height: 51px;
+
+            padding: 0 14px;
+
+            border:
+                1px solid #d9e3dd;
+
+            border-radius: 9px;
+
+            background: #ffffff;
+
+            color: #1e2923;
+
+            outline: none;
+
+            font-size: 13px;
+
+            transition:
+                all 0.2s ease;
+        }
+
+
+        .input:hover {
+
+            border-color: #b8c9be;
+        }
+
+
+        .input:focus {
+
+            border-color: #08783f;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(8, 120, 63, 0.09);
+        }
+
+
+        .input::placeholder {
+
+            color: #a1aaa5;
+        }
+
+
+        /* =====================================================
+           PHONE
+        ===================================================== */
+
+        .phone-row {
+
+            display: grid;
+
+            grid-template-columns:
+                100px 1fr;
+
+            gap: 8px;
+        }
+
+
+        .country-code {
+
+            height: 51px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid #d9e3dd;
+
+            border-radius: 9px;
+
+            background: #f7faf8;
+
+            color: #334039;
+
+            font-size: 12px;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           SEX
+        ===================================================== */
+
+        .sex-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 10px;
+        }
+
+
+        .sex-option {
+
+            position: relative;
+        }
+
+
+        .sex-option input {
+
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+
+        .sex-label {
+
+            height: 51px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid #d9e3dd;
+
+            border-radius: 9px;
+
+            color: #66726b;
+
+            background: #ffffff;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: all 0.2s ease;
+        }
+
+
+        .sex-label:hover {
+
+            border-color: #08783f;
+
+            color: #08783f;
+        }
+
+
+        .sex-option input:checked + .sex-label {
+
+            background: #eaf6ef;
+
+            border-color: #08783f;
+
+            color: #08783f;
+        }
+
+
+        /* =====================================================
+           HELP
+        ===================================================== */
+
+        .help-text {
+
+            color: #8b948e;
+
+            font-size: 10px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        .error-message {
+
+            display: none;
+
+            color: #c62828;
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+
+        .field.error .input {
+
+            border-color: #c62828;
+        }
+
+
+        .field.error .error-message {
+
+            display: block;
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
+
+        .message {
+
+            display: none;
+
+            margin-bottom: 22px;
+
+            padding:
+                13px 15px;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+            text-align: center;
+        }
+
+
+        .message.success {
+
+            display: block;
+
+            background: #eaf7ef;
+
+            border:
+                1px solid #cce8d7;
+
+            color: #126637;
+        }
+
+
+        .message.error {
+
+            display: block;
+
+            background: #fff0f0;
+
+            border:
+                1px solid #f0cccc;
+
+            color: #a52222;
+        }
+
+
+        /* =====================================================
+           DIVIDER
+        ===================================================== */
+
+        .divider {
+
+            height: 1px;
+
+            background: #edf1ee;
+
+            margin:
+                28px 0;
+        }
+
+
+        /* =====================================================
+           ACTIONS
+        ===================================================== */
+
+        .actions {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 11px;
+        }
+
+
+        .button {
+
+            height: 53px;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: all 0.2s ease;
+        }
+
+
+        .save-button {
+
+            border:
+                2px solid #08783f;
+
+            background: #08783f;
+
+            color: #ffffff;
+
+            box-shadow:
+                0 8px 20px
+                rgba(8, 120, 63, 0.15);
+        }
+
+
+        .save-button:hover {
+
+            background: #075f32;
+
+            border-color: #075f32;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        .save-button:disabled {
+
+            opacity: 0.65;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        .clear-button {
+
+            border:
+                1px solid #d5ded9;
+
+            background: #ffffff;
+
+            color: #59665f;
+        }
+
+
+        .clear-button:hover {
+
+            background: #f5f8f6;
+
+            border-color: #bdc9c2;
+        }
+
+
+        /* =====================================================
+           SPINNER
+        ===================================================== */
+
+        .spinner {
+
+            display: inline-block;
+
+            width: 15px;
+
+            height: 15px;
+
+            margin-right: 7px;
+
+            vertical-align: -3px;
+
+            border:
+                2px solid
+                rgba(255, 255, 255, 0.4);
+
+            border-top-color: #ffffff;
+
+            border-radius: 50%;
+
+            animation:
+                spin 0.7s linear infinite;
+        }
+
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        /* =====================================================
+           BOTTOM LINKS
+        ===================================================== */
+
+        .bottom-links {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-top: 22px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid #edf1ee;
+        }
+
+
+        .bottom-links a {
+
+            color: #08783f;
+
+            font-size: 10px;
+
+            font-weight: 800;
+        }
+
+
+        .bottom-links a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #98a29c;
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .top-header {
+
+                padding:
+                    0 18px;
+            }
+
+
+            .page {
+
+                padding:
+                    98px 15px 50px;
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 600px) {
+
+            .top-header {
+
+                height: 64px;
+
+                padding:
+                    0 14px;
+            }
+
+
+            .header-logo {
+
+                width: 41px;
+
+                height: 41px;
+            }
+
+
+            .header-title strong {
+
+                font-size: 10px;
+            }
+
+
+            .header-title span {
+
+                font-size: 8px;
+            }
+
+
+            .header-button {
+
+                height: 35px;
+
+                padding:
+                    0 10px;
+
+                font-size: 8px;
+            }
+
+
+            .page {
+
+                padding:
+                    85px 10px 40px;
+            }
+
+
+            .form-card {
+
+                border-radius: 15px;
+            }
+
+
+            .form-hero {
+
+                padding:
+                    27px 18px 24px;
+            }
+
+
+            .form-logo {
+
+                width: 88px;
+
+                height: 88px;
+            }
+
+
+            .form-hero h1 {
+
+                font-size: 25px;
+            }
+
+
+            .form-hero h2 {
+
+                font-size: 14px;
+            }
+
+
+            .form-hero p {
+
+                font-size: 11px;
+            }
+
+
+            .form-body {
+
+                padding:
+                    23px 17px;
+            }
+
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 17px;
+            }
+
+
+            .full-width {
+
+                grid-column: auto;
+            }
+
+
+            .actions {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .bottom-links {
+
+                flex-direction: column;
+
+                gap: 12px;
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL PHONES
+        ===================================================== */
+
+        @media (max-width: 360px) {
+
+            .header-title {
+
+                display: none;
+            }
+
+
+            .top-header {
+
+                justify-content:
+                    space-between;
+            }
+
+
+            .page {
+
+                padding-left: 7px;
+
+                padding-right: 7px;
+            }
+
+
+            .form-body {
+
+                padding:
+                    20px 14px;
+            }
+
+
+            .phone-row {
+
+                grid-template-columns:
+                    82px 1fr;
+            }
+
+
+            .country-code {
+
+                font-size: 11px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <div class="header-logo">
+
+                <img
+                    src="pathfinder-logo.png"
+                    alt="Pathfinder Logo"
+                >
+
+            </div>
+
+
+            <div class="header-title">
+
+                <strong>
+                    PATHFINDER REGISTRATION
+                </strong>
+
+                <span>
+                    Peninsula District
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <a
+            href="registrations.html"
+            class="header-button"
+        >
+            VIEW REGISTRATIONS
+        </a>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="page">
+
+        <div class="container">
+
+
+            <!-- BACK -->
+
+            <div class="back-row">
+
+                <a
+                    href="index.html"
+                    class="back-link"
+                >
+                    ← Back to Home
+                </a>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <section class="form-card">
+
+
+                <!-- HERO -->
+
+                <div class="form-hero">
+
+                    <div class="form-logo">
+
+                        <img
+                            src="pathfinder-logo.png"
+                            alt="Pathfinder Logo"
+                        >
+
+                    </div>
+
+
+                    <h1>
+                        Pathfinder Registration
+                    </h1>
+
+
+                    <h2>
+                        Peninsula District
+                    </h2>
+
+
+                    <p>
+                        Complete the form below to register
+                        as a member of the Pathfinder Club.
+                    </p>
+
+                </div>
+
+
+                <!-- FORM BODY -->
+
+                <div class="form-body">
+
+
+                    <!-- MESSAGE -->
+
+                    <div
+                        id="message"
+                        class="message"
+                        role="alert"
+                        aria-live="polite"
+                    ></div>
+
+
+                    <!-- =================================================
+                         PERSONAL INFORMATION
+                    ================================================== -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+                                01
+                            </div>
+
+
+                            <div class="section-heading-text">
+
+                                <h3>
+                                    Personal Information
+                                </h3>
+
+                                <span>
+                                    Enter the participant's details
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <!-- FULL NAME -->
+
+                            <div
+                                class="field full-width"
+                                id="fullNameField"
+                            >
+
+                                <label for="fullName">
+
+                                    Full Name
+
+                                    <span class="required">
+                                        *
+                                    </span>
+
+                                </label>
+
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    class="input"
+                                    placeholder="Enter full name"
+                                    autocomplete="name"
+                                    maxlength="100"
+                                >
+
+
+                                <span class="error-message">
+                                    Please enter the full name.
+                                </span>
+
+                            </div>
+
+
+                            <!-- SEX -->
+
+                            <div
+                                class="field full-width"
+                                id="sexField"
+                            >
+
+                                <label>
+
+                                    Sex
+
+                                    <span class="required">
+                                        *
+                                    </span>
+
+                                </label>
+
+
+                                <div class="sex-grid">
+
+
+                                    <div class="sex-option">
+
+                                        <input
+                                            type="radio"
+                                            id="male"
+                                            name="sex"
+                                            value="Male"
+                                        >
+
+                                        <label
+                                            for="male"
+                                            class="sex-label"
+                                        >
+                                            Male
+                                        </label>
+
+                                    </div>
+
+
+                                    <div class="sex-option">
+
+                                        <input
+                                            type="radio"
+                                            id="female"
+                                            name="sex"
+                                            value="Female"
+                                        >
+
+                                        <label
+                                            for="female"
+                                            class="sex-label"
+                                        >
+                                            Female
+                                        </label>
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <span class="error-message">
+                                    Please select sex.
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                         CHURCH INFORMATION
+                    ================================================== -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+                                02
+                            </div>
+
+
+                            <div class="section-heading-text">
+
+                                <h3>
+                                    Church Information
+                                </h3>
+
+                                <span>
+                                    Enter the local church details
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <div
+                                class="field full-width"
+                                id="churchField"
+                            >
+
+                                <label for="church">
+
+                                    Church
+
+                                    <span class="required">
+                                        *
+                                    </span>
+
+                                </label>
+
+
+                                <input
+                                    type="text"
+                                    id="church"
+                                    class="input"
+                                    placeholder="Enter church name"
+                                    autocomplete="organization"
+                                    maxlength="100"
+                                >
+
+
+                                <span class="error-message">
+                                    Please enter the church name.
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                         CONTACT INFORMATION
+                    ================================================== -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+                                03
+                            </div>
+
+
+                            <div class="section-heading-text">
+
+                                <h3>
+                                    Contact Information
+                                </h3>
+
+                                <span>
+                                    Personal or parent/guardian contact
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <div
+                                class="field full-width"
+                                id="phoneField"
+                            >
+
+                                <label for="phone">
+
+                                    Personal Phone Number /
+                                    Parent Phone Number
+
+                                    <span class="required">
+                                        *
+                                    </span>
+
+                                </label>
+
+
+                                <div class="phone-row">
+
+                                    <div class="country-code">
+                                        +232
+                                    </div>
+
+
+                                    <input
+                                        type="tel"
+                                        id="phone"
+                                        class="input"
+                                        placeholder="XX-XXX-XXX"
+                                        maxlength="10"
+                                        inputmode="numeric"
+                                        autocomplete="tel"
+                                    >
+
+                                </div>
+
+
+                                <span class="help-text">
+                                    Example: 07-218-947
+                                </span>
+
+
+                                <span class="error-message">
+                                    Please enter a valid phone number
+                                    in the format XX-XXX-XXX.
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+
+                    <div class="divider"></div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="actions">
+
+                        <button
+                            type="button"
+                            id="saveButton"
+                            class="button save-button"
+                        >
+                            Save Registration
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="clearButton"
+                            class="button clear-button"
+                        >
+                            Clear Form
+                        </button>
+
+                    </div>
+
+
+                    <!-- LINKS -->
+
+                    <div class="bottom-links">
+
+                        <a href="index.html">
+                            ← Home
+                        </a>
+
+
+                        <a href="registrations.html">
+                            View Registrations →
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <div class="footer">
+                Peninsula District Pathfinder Registration
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         CONFIGURATION
+         
+         config.js must contain:
+         
+         const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL";
+    ===================================================== -->
+
+    <script src="config.js"></script>
+
+
+    <script>
+
+        /* =====================================================
+           ELEMENTS
+        ===================================================== */
+
+        const fullName =
+            document.getElementById("fullName");
+
+        const church =
+            document.getElementById("church");
+
+        const phone =
+            document.getElementById("phone");
+
+        const saveButton =
+            document.getElementById("saveButton");
+
+        const clearButton =
+            document.getElementById("clearButton");
+
+        const message =
+            document.getElementById("message");
+
+
+        /* =====================================================
+           GET SELECTED SEX
+        ===================================================== */
+
+        function getSelectedSex() {
+
+            const selected =
+                document.querySelector(
+                    'input[name="sex"]:checked'
+                );
+
+            if (selected) {
+
+                return selected.value;
+
+            }
+
+            return "";
+
+        }
+
+
+        /* =====================================================
+           SHOW MESSAGE
+        ===================================================== */
+
+        function showMessage(text, type) {
+
+            message.textContent = text;
+
+            message.className =
+                "message " + type;
+
+            message.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+
+        /* =====================================================
+           CLEAR MESSAGE
+        ===================================================== */
+
+        function clearMessage() {
+
+            message.textContent = "";
+
+            message.className = "message";
+
+        }
+
+
+        /* =====================================================
+           CLEAR ERRORS
+        ===================================================== */
+
+        function clearErrors() {
+
+            document
+                .querySelectorAll(".field")
+                .forEach(function(field) {
+
+                    field.classList.remove("error");
+
+                });
+
+        }
+
+
+        /* =====================================================
+           VALIDATE FORM
+        ===================================================== */
+
+        function validateForm() {
+
+            clearErrors();
+
+            clearMessage();
+
+            let valid = true;
+
+
+            /* FULL NAME */
+
+            if (
+                fullName.value.trim() === ""
+            ) {
+
+                document
+                    .getElementById("fullNameField")
+                    .classList.add("error");
+
+                valid = false;
+
+            }
+
+
+            /* SEX */
+
+            if (
+                getSelectedSex() === ""
+            ) {
+
+                document
+                    .getElementById("sexField")
+                    .classList.add("error");
+
+                valid = false;
+
+            }
+
+
+            /* CHURCH */
+
+            if (
+                church.value.trim() === ""
+            ) {
+
+                document
+                    .getElementById("churchField")
+                    .classList.add("error");
+
+                valid = false;
+
+            }
+
+
+            /* PHONE */
+
+            const phoneDigits =
+                phone.value.replace(/\D/g, "");
+
+
+            if (
+                phoneDigits.length !== 8
+            ) {
+
+                document
+                    .getElementById("phoneField")
+                    .classList.add("error");
+
+                valid = false;
+
+            }
+
+
+            return valid;
+
+        }
+
+
+        /* =====================================================
+           CLEAR FORM
+        ===================================================== */
+
+        function clearForm() {
+
+            fullName.value = "";
+
+            church.value = "";
+
+            phone.value = "";
+
+
+            document
+                .querySelectorAll(
+                    'input[name="sex"]'
+                )
+                .forEach(function(input) {
+
+                    input.checked = false;
+
+                });
+
+
+            clearErrors();
+
+            clearMessage();
+
+            fullName.focus();
+
+        }
+
+
+        /* =====================================================
+           PHONE FORMAT
+        ===================================================== */
+
+        phone.addEventListener(
+            "input",
+            function() {
+
+                let value =
+                    this.value.replace(
+                        /\D/g,
+                        ""
+                    );
+
+
+                value =
+                    value.substring(
+                        0,
+                        8
+                    );
+
+
+                if (
+                    value.length > 5
+                ) {
+
+                    value =
+                        value.substring(0, 2)
+                        + "-"
+                        +
+                        value.substring(2, 5)
+                        + "-"
+                        +
+                        value.substring(5, 8);
+
+                }
+
+                else if (
+                    value.length > 2
+                ) {
+
+                    value =
+                        value.substring(0, 2)
+                        + "-"
+                        +
+                        value.substring(2, 5);
+
+                }
+
+
+                this.value = value;
+
+
+                document
+                    .getElementById("phoneField")
+                    .classList.remove("error");
+
+            }
+        );
+
+
+        /* =====================================================
+           SAVE REGISTRATION
+        ===================================================== */
+
+        async function saveRegistration() {
+
+
+            /* VALIDATE */
+
+            if (
+                !validateForm()
+            ) {
+
+                showMessage(
+                    "Please complete all required fields.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            /* CHECK SCRIPT URL */
+
+            if (
+                typeof SCRIPT_URL === "undefined"
+                ||
+                !SCRIPT_URL
+            ) {
+
+                showMessage(
+                    "System configuration is missing. Please check config.js.",
+                    "error"
+                );
+
+                console.error(
+                    "SCRIPT_URL is missing."
+                );
+
+                return;
+
+            }
+
+
+            /* =================================================
+               DATA SENT TO GOOGLE APPS SCRIPT
+            ================================================= */
+
+            const data = {
+
+                action: "register",
+
+                fullName:
+                    fullName.value.trim(),
+
+                sex:
+                    getSelectedSex(),
+
+                church:
+                    church.value.trim(),
+
+                phone:
+                    phone.value.trim()
+
+            };
+
+
+            console.log(
+                "Sending registration:",
+                data
+            );
+
+
+            /* LOADING */
+
+            saveButton.disabled = true;
+
+            saveButton.innerHTML =
+                '<span class="spinner"></span>Saving...';
+
+            clearMessage();
+
+
+            try {
+
+
+                /* =================================================
+                   SEND TO GOOGLE APPS SCRIPT
+                ================================================= */
+
+                const response =
+                    await fetch(
+                        SCRIPT_URL,
+                        {
+
+                            method: "POST",
+
+                            mode: "cors",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "text/plain;charset=utf-8"
+
+                            },
+
+                            body:
+                                JSON.stringify(data)
+
+                        }
+                    );
+
+
+                /* HTTP ERROR */
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        "Server returned HTTP " +
+                        response.status
+                    );
+
+                }
+
+
+                /* RESPONSE */
+
+                const responseText =
+                    await response.text();
+
+
+                console.log(
+                    "Apps Script response:",
+                    responseText
+                );
+
+
+                let result;
+
+
+                try {
+
+                    result =
+                        JSON.parse(
+                            responseText
+                        );
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "Invalid JSON response:",
+                        responseText
+                    );
+
+                    throw new Error(
+                        "The server returned an invalid response."
+                    );
+
+                }
+
+
+                /* =================================================
+                   SUCCESS
+                ================================================= */
+
+                if (
+                    result.success === true
+                ) {
+
+
+                    showMessage(
+                        result.message ||
+                        "Registration saved successfully.",
+                        "success"
+                    );
+
+
+                    clearForm();
+
+
+                    /*
+                     * Redirect after successful registration.
+                     */
+
+                    setTimeout(
+                        function() {
+
+                            window.location.href =
+                                "registrations.html";
+
+                        },
+                        1200
+                    );
+
+
+                    return;
+
+                }
+
+
+                /* =================================================
+                   SERVER ERROR
+                ================================================= */
+
+                showMessage(
+                    result.message ||
+                    "Unable to save registration.",
+                    "error"
+                );
+
+
+                saveButton.disabled =
+                    false;
+
+                saveButton.innerHTML =
+                    "Save Registration";
+
+            }
+
+
+            catch (error) {
+
+
+                console.error(
+                    "Registration error:",
+                    error
+                );
+
+
+                showMessage(
+                    error.message ||
+                    "Unable to connect to the registration system.",
+                    "error"
+                );
+
+
+                saveButton.disabled =
+                    false;
+
+                saveButton.innerHTML =
+                    "Save Registration";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SAVE BUTTON
+        ===================================================== */
+
+        saveButton.addEventListener(
+            "click",
+            saveRegistration
+        );
+
+
+        /* =====================================================
+           CLEAR BUTTON
+        ===================================================== */
+
+        clearButton.addEventListener(
+            "click",
+            function() {
+
+                const confirmed =
+                    confirm(
+                        "Are you sure you want to clear the form?"
+                    );
+
+
+                if (
+                    confirmed
+                ) {
+
+                    clearForm();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           REMOVE FULL NAME ERROR
+        ===================================================== */
+
+        fullName.addEventListener(
+            "input",
+            function() {
+
+                document
+                    .getElementById(
+                        "fullNameField"
+                    )
+                    .classList.remove(
+                        "error"
+                    );
+
+            }
+        );
+
+
+        /* =====================================================
+           REMOVE CHURCH ERROR
+        ===================================================== */
+
+        church.addEventListener(
+            "input",
+            function() {
+
+                document
+                    .getElementById(
+                        "churchField"
+                    )
+                    .classList.remove(
+                        "error"
+                    );
+
+            }
+        );
+
+
+        /* =====================================================
+           REMOVE SEX ERROR
+        ===================================================== */
+
+        document
+            .querySelectorAll(
+                'input[name="sex"]'
+            )
+            .forEach(
+                function(input) {
+
+                    input.addEventListener(
+                        "change",
+                        function() {
+
+                            document
+                                .getElementById(
+                                    "sexField"
+                                )
+                                .classList.remove(
+                                    "error"
+                                );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           ENTER KEY
+        ===================================================== */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key === "Enter"
+                ) {
+
+                    const active =
+                        document.activeElement;
+
+
+                    if (
+                        active &&
+                        active.tagName === "INPUT"
+                    ) {
+
+                        event.preventDefault();
+
+                        saveRegistration();
+
+                    }
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           INITIALIZATION
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                console.log(
+                    "Pathfinder Registration Form Loaded"
+                );
+
+
+                if (
+                    typeof SCRIPT_URL === "undefined"
+                    ||
+                    !SCRIPT_URL
+                ) {
+
+                    console.error(
+                        "SCRIPT_URL is not available. Check config.js."
+                    );
+
+                }
+
+
+                fullName.focus();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
